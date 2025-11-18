@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1"
+  >
+  <title>San Andrés — Modo Avión</title>
+
+  <!-- Swiper -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <!-- Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Poppins, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #fff;
+      color: #111;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 16px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 1.6rem;
+    }
+
+    .price {
+      color: #d83b3b;
+      font-size: 1.6rem;
+      font-weight: 700;
+      text-align: center;
+      margin: 0;
+    }
+
+    .subtitle {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 1rem;
+    }
+
+    /* SLIDER */
+    .swiper {
+      width: 100%;
+      background: #000;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 3px solid #d83b3b;
+      margin-bottom: 25px;
+    }
+
+    .swiper-wrapper {
+      align-items: center;
+    }
+
+    .swiper-slide {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      padding: 8px;
+    }
+
+    .swiper-slide img {
+      max-width: 100%;
+      max-height: 350px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* FEATURES */
+    h2 {
+      color: #d83b3b;
+      margin-top: 20px;
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+    }
+
+    .features {
+      display: flex;
+      gap: 16px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+
+    .feature {
+      flex: 1;
+      min-width: 250px;
+      text-align: center;
+      padding: 18px;
+      border: 2px dashed #d83b3b;
+      border-radius: 12px;
+    }
+
+    .icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #d83b3b;
+      color: #d83b3b;
+      font-size: 24px;
+      margin: 0 auto 12px;
+    }
+
+    /* ITINERARY */
+    .itinerary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .it-card {
+      border: 2px dashed #d83b3b;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 0.95rem;
+    }
+
+    .it-badge {
+      background: #d83b3b;
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+    }
+
+    /* HOTELS */
+    .hotels {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin: 20px 0;
+    }
+
+    .hotel-card {
+      border: 2px solid #d83b3b;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .hotel-thumb img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hotel-card h4 {
+      margin: 0 0 4px;
+    }
+
+    .hotel-card p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .hotel-card > div {
+      padding: 12px;
+    }
+
+    .play-btn {
+      padding: 10px 12px;
+      background: #d83b3b;
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+
+    .play-btn i {
+      font-size: 0.9rem;
+    }
+
+    /* INCLUYE / ADICIONAL */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin: 30px 0;
+    }
+
+    .box {
+      border: 2px solid #d83b3b;
+      border-radius: 12px;
+      padding: 18px;
+      background: #fff;
+    }
+
+    .box h3 {
+      text-align: center;
+      background: #d83b3b;
+      color: #fff;
+      padding: 10px;
+      border-radius: 10px;
+      margin: -18px -18px 12px;
+      font-size: 1rem;
+    }
+
+    .box ul {
+      padding-left: 20px;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      margin: 30px 0 10px;
+      color: #555;
+      font-size: 0.85rem;
+    }
+
+    /* MOBILE TWEAKS */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.3rem;
+      }
+
+      .price {
+        font-size: 1.3rem;
+      }
+
+      .swiper-slide img {
+        max-height: 260px;
+      }
+
+      .feature {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <h1>Promoción San Andrés 4D/4N desde Bogotá</h1>
+    <p class="price">$799.000 por persona</p>
+    <p class="subtitle">
+      Incluye tiquetes, alojamiento, desayunos, lancha al Acuario y asistencia médica
+    </p>
+
+    <!-- SLIDER -->
+    <div class="swiper mySwiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <img src="https://res.cloudinary.com/df3lvyr6l/image/upload/v1763101116/WhatsApp_Image_2025-11-14_at_1.14.04_AM_2_gffbu7.jpg" alt="San Andrés 1">
+        </div>
+        <div class="swiper-slide">
+          <img src="https://res.cloudinary.com/df3lvyr6l/image/upload/v1763101116/WhatsApp_Image_2025-11-14_at_1.14.03_AM_zxybvn.jpg" alt="San Andrés 2">
+        </div>
+        <div class="swiper-slide">
+          <img src="https://res.cloudinary.com/df3lvyr6l/image/upload/v1763101116/WhatsApp_Image_2025-11-14_at_1.14.04_AM_1_n7aizr.jpg" alt="San Andrés 3">
+        </div>
+        <div class="swiper-slide">
+          <img src="https://res.cloudinary.com/df3lvyr6l/image/upload/v1763101116/WhatsApp_Image_2025-11-14_at_1.14.04_AM_uxtd6h.jpg" alt="San Andrés 4">
+        </div>
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+
+    <!-- FEATURES -->
+    <h2>Características del paquete</h2>
+    <div class="features">
+      <div class="feature">
+        <div class="icon"><i class="fa-solid fa-umbrella-beach"></i></div>
+        <h3>Playas paradisíacas</h3>
+        <p>Johnny Cay, Spratt Bight, Playa de San Luis y más.</p>
+      </div>
+      <div class="feature">
+        <div class="icon"><i class="fa-solid fa-water-ladder"></i></div>
+        <h3>Actividades</h3>
+        <p>Lancha al Acuario incluida.</p>
+      </div>
+      <div class="feature">
+        <div class="icon"><i class="fa-solid fa-hotel"></i></div>
+        <h3>Hoteles previstos</h3>
+        <p>Island House, Hippocampus, Bless y más.</p>
+      </div>
+    </div>
+
+    <!-- ITINERARY -->
+    <h2>Itinerario completo</h2>
+    <div class="itinerary-grid">
+      <div class="it-card">
+        <span class="it-badge">Día 1</span>
+        Llegada a San Andrés. Check-in. Día libre para playa.
+      </div>
+      <div class="it-card">
+        <span class="it-badge">Día 2</span>
+        Lancha al Acuario + tiempo libre para actividades.
+      </div>
+      <div class="it-card">
+        <span class="it-badge">Día 3</span>
+        Día libre para recorrer la isla.
+      </div>
+      <div class="it-card">
+        <span class="it-badge">Día 4</span>
+        Día libre para compras, playas y actividades opcionales.
+      </div>
+      <div class="it-card">
+        <span class="it-badge">Día 5</span>
+        Desayuno. Check-out. Regreso a Bogotá.
+      </div>
+    </div>
+
+    <!-- HOTELS -->
+    <h2>Hoteles previstos</h2>
+    <div class="hotels">
+      <div class="hotel-card">
+        <div class="hotel-thumb">
+          <img src="https://images.unsplash.com/photo-1560347876-aeef00ee58a1?q=80" alt="Hotel Island House">
+        </div>
+        <div>
+          <h4>Hotel Island House</h4>
+          <p>Ubicado a 15 minutos del centro.</p>
+        </div>
+        <div>
+          <a class="play-btn" href="https://youtube.com/shorts/kmnHb0p6PWk" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-play"></i> Ver video
+          </a>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <div class="hotel-thumb">
+          <img src="https://images.unsplash.com/photo-1501117716987-c8e1ecb0e3d6?q=80" alt="Hotel Hippocampus">
+        </div>
+        <div>
+          <h4>Hotel Hippocampus</h4>
+          <p>Cerca de playas y comercio.</p>
+        </div>
+        <div>
+          <a class="play-btn" href="https://youtube.com/shorts/XayNdrN9U8Q" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-play"></i> Ver video
+          </a>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <div class="hotel-thumb">
+          <img src="https://images.unsplash.com/photo-1501117716987-c8e1ecb0e3d6?q=80" alt="Hotel Bless">
+        </div>
+        <div>
+          <h4>Hotel Bless</h4>
+          <p>A pasos de la playa principal.</p>
+        </div>
+        <div>
+          <a class="play-btn" href="https://youtube.com/shorts/RMbOtzZudTk" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-play"></i> Ver video
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- INCLUYE Y ADICIONALES -->
+    <h2>Incluye y Adicionales</h2>
+    <div class="two-col">
+      <div class="box">
+        <h3>Incluye</h3>
+        <ul>
+          <li>Tiquetes ida y regreso</li>
+          <li>4 noches de alojamiento</li>
+          <li>Desayunos diarios</li>
+          <li>Lancha al Acuario</li>
+          <li>Tarjeta de asistencia médica</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Adicional</h3>
+        <ul>
+          <li>Impuesto de entrada a la isla</li>
+          <li>Impuesto de muelle</li>
+          <li>Excursiones opcionales</li>
+          <li>Johnny Cay — $50.000</li>
+          <li>Tour Buceo — $130.000</li>
+          <li>Parasail — $220.000</li>
+          <li>Ibiza Bar Flotante — $100.000</li>
+          <li>Mulitas — $250.000</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>© 2025 Modo Avión · Todos los derechos reservados</footer>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    var swiper = new Swiper(".mySwiper", {
+      loop: true,
+      slidesPerView: 1,
+      spaceBetween: 0,
+      autoHeight: true,
+      autoplay: {
+        delay: 2600,
+        disableOnInteraction: false
+      },
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true
+      }
+    });
+  </script>
+</body>
+</html>
